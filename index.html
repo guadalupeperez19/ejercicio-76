@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 76 - Catálogo JSON</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        button { padding: 8px 16px; cursor: pointer; }
+        pre { background: #111827; color: #e5e7eb; padding: 14px; border-radius: 8px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 76: GET /api/productos</h1>
+    <button id="btnProductos">Consultar /api/productos</button>
+    <pre id="json-productos"></pre>
+
+    <script>
+        const productos = [
+            { id: 1, nombre: "Teclado Mecánico", precio: 45000 },
+            { id: 2, nombre: "Mouse Inalámbrico", precio: 22000 },
+            { id: 3, nombre: "Monitor 24 pulgadas", precio: 185000 }
+        ];
+
+        function getProductos() {
+            return {
+                status: 200,
+                data: productos
+            };
+        }
+
+        document.getElementById("btnProductos").addEventListener("click", () => {
+            const respuesta = getProductos();
+            console.log(respuesta.data);
+            document.getElementById("json-productos").textContent = JSON.stringify(respuesta.data, null, 2);
+        });
+    </script>
+</body>
+</html>
